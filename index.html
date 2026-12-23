@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTPS | Managed IT Support &amp; Cybersecurity for Saudi Arabia</title>
+<meta name="description" content="Point to Point Solution (PTPS) provides managed IT services, cybersecurity, help desk and data backup for businesses in Saudi Arabia.">
+<meta property="og:title" content="PTPS | Managed IT Support &amp; Cybersecurity for Saudi Arabia">
+<meta property="og:description" content="Flat-rate managed IT, 24/7 monitoring and network security for businesses in the Kingdom.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b2a26'/%3E%3Ccircle cx='18' cy='44' r='6' fill='%23d9b36c'/%3E%3Ccircle cx='46' cy='20' r='6' fill='%23d9b36c'/%3E%3Cpath d='M22 40 42 24' stroke='%23f4efe4' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #0b2a26;
+    --ink-2: #123d37;
+    --sand: #f4efe4;
+    --sand-2: #e9e1d0;
+    --gold: #d9b36c;
+    --gold-deep: #a97f33;
+    --text: #1c2b29;
+    --muted: #5d6c69;
+    --line: rgba(11, 42, 38, .14);
+    --radius: 14px;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: var(--sand);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[lang="ar"] body {
+    font-family: "Segoe UI", Tahoma, "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif;
+    line-height: 1.85;
+  }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(11, 42, 38, .96);
+    backdrop-filter: blur(8px);
+    color: var(--sand);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; letter-spacing: .04em; }
+  .brand svg { width: 34px; height: 34px; flex: none; }
+  .brand small { display: block; font-weight: 400; font-size: 12px; letter-spacing: .02em; opacity: .7; }
+  nav { display: flex; align-items: center; gap: 26px; font-size: 15px; }
+  nav a { text-decoration: none; opacity: .85; }
+  nav a:hover { opacity: 1; color: var(--gold); }
+  .lang {
+    border: 1px solid rgba(244, 239, 228, .35); background: transparent; color: var(--sand);
+    padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer;
+  }
+  .lang:hover { border-color: var(--gold); color: var(--gold); }
+  @media (max-width: 760px) { nav a { display: none; } }
+
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(900px 420px at 85% -10%, rgba(217, 179, 108, .22), transparent 60%),
+      linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%);
+    color: var(--sand);
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .09;
+    background-image:
+      linear-gradient(45deg, var(--gold) 1px, transparent 1px),
+      linear-gradient(-45deg, var(--gold) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: linear-gradient(to left, #000, transparent 70%);
+            mask-image: linear-gradient(to left, #000, transparent 70%);
+  }
+  html[dir="rtl"] .hero::after {
+    -webkit-mask-image: linear-gradient(to right, #000, transparent 70%);
+            mask-image: linear-gradient(to right, #000, transparent 70%);
+  }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 96px; padding-bottom: 104px; }
+  .eyebrow {
+    display: inline-block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 18px;
+  }
+  html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 15px; }
+  h1 { font-size: clamp(34px, 5.4vw, 60px); line-height: 1.1; margin: 0 0 22px; max-width: 16ch; font-weight: 700; }
+  html[lang="ar"] h1 { line-height: 1.35; max-width: 20ch; }
+  .lede { font-size: clamp(17px, 1.6vw, 20px); max-width: 58ch; opacity: .88; margin: 0 0 34px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn {
+    display: inline-block; padding: 14px 26px; border-radius: 999px; text-decoration: none;
+    font-weight: 600; font-size: 16px; transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--gold); color: var(--ink); }
+  .btn-primary:hover { background: #e6c382; }
+  .btn-ghost { border: 1px solid rgba(244, 239, 228, .4); color: var(--sand); }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    margin-top: 64px; background: rgba(244, 239, 228, .16);
+    border: 1px solid rgba(244, 239, 228, .16); border-radius: var(--radius); overflow: hidden;
+  }
+  .stat { background: rgba(11, 42, 38, .65); padding: 22px 24px; }
+  .stat b { display: block; font-size: 26px; color: var(--gold); line-height: 1.2; }
+  .stat span { font-size: 14px; opacity: .8; }
+  @media (max-width: 640px) { .stats { grid-template-columns: 1fr; } }
+
+  /* Sections */
+  section { padding: 88px 0; }
+  h2 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.2; margin: 0 0 14px; color: var(--ink); }
+  html[lang="ar"] h2 { line-height: 1.45; }
+  .sub { color: var(--muted); max-width: 62ch; margin: 0 0 44px; font-size: 17px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: #fffdf8; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px 26px; transition: border-color .15s ease, transform .15s ease;
+  }
+  .card:hover { border-color: var(--gold-deep); transform: translateY(-2px); }
+  .card svg { width: 30px; height: 30px; stroke: var(--gold-deep); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 16px; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; color: var(--ink); }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  .band { background: var(--sand-2); }
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  @media (max-width: 860px) { .why { grid-template-columns: 1fr; gap: 28px; } }
+  .why .sub { margin-bottom: 0; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { padding: 20px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 44px 1fr; gap: 6px; }
+  .list li:first-child { padding-top: 0; }
+  .list .n { font-size: 14px; color: var(--gold-deep); font-weight: 700; padding-top: 3px; }
+  .list h3 { margin: 0 0 4px; font-size: 18px; color: var(--ink); }
+  .list p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; }
+  .chip { border: 1px solid var(--line); background: #fffdf8; border-radius: 999px; padding: 10px 20px; font-size: 15.5px; color: var(--ink); }
+
+  /* Contact */
+  .contact { background: var(--ink); color: var(--sand); }
+  .contact h2 { color: var(--sand); }
+  .contact .sub { color: rgba(244, 239, 228, .75); }
+  .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+  form { display: grid; gap: 14px; }
+  label { font-size: 14px; opacity: .8; display: grid; gap: 6px; }
+  input, textarea {
+    font: inherit; color: var(--sand); background: rgba(244, 239, 228, .06);
+    border: 1px solid rgba(244, 239, 228, .22); border-radius: 10px; padding: 12px 14px; width: 100%;
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: transparent; }
+  textarea { min-height: 120px; resize: vertical; }
+  form .btn { border: 0; cursor: pointer; justify-self: start; font-family: inherit; }
+  .details { border-inline-start: 1px solid rgba(244, 239, 228, .18); padding-inline-start: 36px; }
+  @media (max-width: 860px) { .details { border: 0; padding: 0; } }
+  .details dl { margin: 0; display: grid; gap: 22px; }
+  .details dt { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  html[lang="ar"] .details dt { letter-spacing: 0; font-size: 14px; }
+  .details dd { margin: 0; font-size: 17px; }
+  .details a { text-decoration: none; }
+  .details a:hover { color: var(--gold); }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+  footer { background: #071d1a; color: rgba(244, 239, 228, .6); font-size: 14px; padding: 26px 0; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--gold); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .card { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="PTPS">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#123d37"/><circle cx="18" cy="44" r="6" fill="#d9b36c"/><circle cx="46" cy="20" r="6" fill="#d9b36c"/><path d="M22 40 42 24" stroke="#f4efe4" stroke-width="4" stroke-linecap="round"/></svg>
+      <span>PTPS<small data-i18n="brandSub">Point to Point Solution</small></span>
+    </a>
+    <nav>
+      <a href="#services" data-i18n="navServices">Services</a>
+      <a href="#why" data-i18n="navWhy">Why PTPS</a>
+      <a href="#industries" data-i18n="navIndustries">Industries</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language">العربية</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow" data-i18n="eyebrow">Kingdom of Saudi Arabia</span>
+      <h1 data-i18n="h1">Managed IT support and cybersecurity for businesses in Saudi Arabia</h1>
+      <p class="lede" data-i18n="lede">PTPS keeps your systems running, your data protected and your people productive, with flat-rate managed services and a team that answers when you call.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#contact" data-i18n="ctaPrimary">Talk to our team</a>
+        <a class="btn btn-ghost" href="#services" data-i18n="ctaGhost">See our services</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-i18n="stat1b">24/7</b><span data-i18n="stat1">Monitoring of your network and systems</span></div>
+        <div class="stat"><b data-i18n="stat2b">5–15 min</b><span data-i18n="stat2">Help desk response times</span></div>
+        <div class="stat"><b data-i18n="stat3b">Flat rate</b><span data-i18n="stat3">Predictable monthly pricing</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2 data-i18n="servicesH">Everything your IT needs, from one partner</h2>
+      <p class="sub" data-i18n="servicesSub">Six core services that cover day-to-day support, protection and recovery.</p>
+      <div class="grid">
+        <article class="card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <h3 data-i18n="s1h">Managed IT Services</h3>
+          <p data-i18n="s1p">Flat-rate management of your servers, workstations and cloud tools, with round-the-clock monitoring.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3 data-i18n="s2h">Network Security</h3>
+          <p data-i18n="s2p">Firewalls, endpoint protection and continuous monitoring to keep threats out of your network.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg>
+          <h3 data-i18n="s3h">Help Desk</h3>
+          <p data-i18n="s3p">Fast, friendly support for your staff, so small problems never become lost working days.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+          <h3 data-i18n="s4h">Data Backup &amp; Recovery</h3>
+          <p data-i18n="s4p">Automated backups and tested recovery plans that get you back to work after an incident.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <h3 data-i18n="s5h">Email &amp; Spam Protection</h3>
+          <p data-i18n="s5p">Filtering that stops phishing, malware and junk before it reaches your team's inboxes.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg>
+          <h3 data-i18n="s6h">Remote IT Services</h3>
+          <p data-i18n="s6p">Secure remote support and administration for offices and teams anywhere in the Kingdom.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="band">
+    <div class="wrap why">
+      <div>
+        <h2 data-i18n="whyH">A partner that treats your IT like its own</h2>
+        <p class="sub" data-i18n="whySub">PTPS has built its name supporting law firms, financial firms and other organisations where downtime and data loss are not an option. We bring the same discipline to clients in Saudi Arabia.</p>
+      </div>
+      <ul class="list">
+        <li><span class="n">01</span><div><h3 data-i18n="w1h">Rapid response</h3><p data-i18n="w1p">Help desk requests answered in 5 to 15 minutes, by people who know your environment.</p></div></li>
+        <li><span class="n">02</span><div><h3 data-i18n="w2h">Always watching</h3><p data-i18n="w2p">24/7 monitoring catches issues early, often before your team notices anything.</p></div></li>
+        <li><span class="n">03</span><div><h3 data-i18n="w3h">Predictable cost</h3><p data-i18n="w3p">One flat monthly rate covers your support, so budgeting for IT is simple.</p></div></li>
+        <li><span class="n">04</span><div><h3 data-i18n="w4h">Security first</h3><p data-i18n="w4p">Cybersecurity is part of every service we deliver, not an add-on.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="industries">
+    <div class="wrap">
+      <h2 data-i18n="indH">Industries we serve</h2>
+      <p class="sub" data-i18n="indSub">Experience in sectors where confidentiality and uptime matter most.</p>
+      <div class="chips">
+        <span class="chip" data-i18n="i1">Financial services</span>
+        <span class="chip" data-i18n="i2">Accounting</span>
+        <span class="chip" data-i18n="i3">Law firms</span>
+        <span class="chip" data-i18n="i4">Non-profit organisations</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2 data-i18n="cH">Let's talk about your IT</h2>
+      <p class="sub" data-i18n="cSub">Tell us about your business and we will come back to you with a plan.</p>
+      <div class="contact-grid">
+        <form id="contactForm">
+          <label><span data-i18n="fName">Name</span><input name="name" required autocomplete="name"></label>
+          <label><span data-i18n="fCompany">Company</span><input name="company" autocomplete="organization"></label>
+          <label><span data-i18n="fEmail">Email</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+          <label><span data-i18n="fMsg">How can we help?</span><textarea name="message" required></textarea></label>
+          <button class="btn btn-primary" type="submit" data-i18n="fSend">Send message</button>
+        </form>
+        <div class="details">
+          <dl>
+            <div><dt data-i18n="dEmail">Email</dt><dd><a class="ltr" href="mailto:sales@ptpscorp.com">sales@ptpscorp.com</a></dd></div>
+            <div><dt data-i18n="dPhone">Phone</dt><dd><a class="ltr" href="tel:+12123208952">+1 212-320-8952</a></dd></div>
+            <div><dt data-i18n="dHq">Head office</dt><dd data-i18n="dHqV">535 Fifth Avenue, 4th Floor, New York, NY 10017, USA</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr"></span> <span data-i18n="foot">Point to Point Solution, Inc. All rights reserved.</span></span>
+    <a href="https://ptpscorp.com" class="ltr">ptpscorp.com</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var ar = {
+    title: "PTPS | دعم تقنية المعلومات المُدار والأمن السيبراني في المملكة العربية السعودية",
+    brandSub: "بوينت تو بوينت سوليوشن",
+    navServices: "الخدمات", navWhy: "لماذا PTPS", navIndustries: "القطاعات", navContact: "تواصل معنا",
+    eyebrow: "المملكة العربية السعودية",
+    h1: "دعم تقنية المعلومات المُدار والأمن السيبراني للشركات في المملكة العربية السعودية",
+    lede: "تحافظ PTPS على استمرارية أنظمتكم وحماية بياناتكم وإنتاجية فريقكم، عبر خدمات مُدارة برسوم شهرية ثابتة وفريق يجيب عند اتصالكم.",
+    ctaPrimary: "تحدث مع فريقنا", ctaGhost: "استعرض خدماتنا",
+    stat1b: "24/7", stat1: "مراقبة مستمرة للشبكة والأنظمة",
+    stat2b: "5–15 دقيقة", stat2: "زمن استجابة مكتب المساعدة",
+    stat3b: "رسوم ثابتة", stat3: "تكلفة شهرية واضحة",
+    servicesH: "كل ما تحتاجه تقنية المعلومات لديكم من شريك واحد",
+    servicesSub: "ست خدمات أساسية تغطي الدعم اليومي والحماية والاستعادة.",
+    s1h: "خدمات تقنية المعلومات المُدارة", s1p: "إدارة الخوادم وأجهزة العمل والأدوات السحابية برسوم ثابتة، مع مراقبة على مدار الساعة.",
+    s2h: "أمن الشبكات", s2p: "جدران حماية وحماية للأجهزة الطرفية ومراقبة مستمرة لإبعاد التهديدات عن شبكتكم.",
+    s3h: "مكتب المساعدة", s3p: "دعم سريع وودود لموظفيكم، حتى لا تتحول المشكلات الصغيرة إلى أيام عمل ضائعة.",
+    s4h: "النسخ الاحتياطي واستعادة البيانات", s4p: "نسخ احتياطي آلي وخطط استعادة مُختبرة تعيدكم إلى العمل بعد أي حادث.",
+    s5h: "حماية البريد الإلكتروني ومكافحة الرسائل المزعجة", s5p: "تصفية توقف رسائل التصيّد والبرمجيات الخبيثة والرسائل غير المرغوبة قبل وصولها إلى فريقكم.",
+    s6h: "خدمات تقنية المعلومات عن بُعد", s6p: "دعم وإدارة آمنة عن بُعد للمكاتب والفرق في أنحاء المملكة.",
+    whyH: "شريك يتعامل مع تقنيتكم كأنها تقنيته",
+    whySub: "بنت PTPS سمعتها على دعم مكاتب المحاماة والشركات المالية وغيرها من الجهات التي لا تحتمل التوقف أو فقدان البيانات. ونقدّم الانضباط نفسه لعملائنا في المملكة العربية السعودية.",
+    w1h: "استجابة سريعة", w1p: "الرد على طلبات مكتب المساعدة خلال 5 إلى 15 دقيقة من مختصين يعرفون بيئتكم التقنية.",
+    w2h: "مراقبة دائمة", w2p: "مراقبة على مدار الساعة تكشف المشكلات مبكرًا، وغالبًا قبل أن يلاحظها فريقكم.",
+    w3h: "تكلفة واضحة", w3p: "رسم شهري ثابت يغطي الدعم، ليصبح التخطيط لميزانية التقنية أمرًا سهلًا.",
+    w4h: "الأمن أولًا", w4p: "الأمن السيبراني جزء من كل خدمة نقدمها وليس إضافة جانبية.",
+    indH: "القطاعات التي نخدمها", indSub: "خبرة في قطاعات تكون فيها السرية واستمرارية العمل في المقام الأول.",
+    i1: "الخدمات المالية", i2: "المحاسبة", i3: "مكاتب المحاماة", i4: "المنظمات غير الربحية",
+    cH: "لنتحدث عن تقنية المعلومات لديكم", cSub: "أخبرونا عن أعمالكم وسنعود إليكم بخطة مناسبة.",
+    fName: "الاسم", fCompany: "الشركة", fEmail: "البريد الإلكتروني", fMsg: "كيف يمكننا مساعدتكم؟", fSend: "إرسال الرسالة",
+    dEmail: "البريد الإلكتروني", dPhone: "الهاتف", dHq: "المقر الرئيسي",
+    dHqV: "535 الجادة الخامسة، الطابق الرابع، نيويورك، NY 10017، الولايات المتحدة",
+    foot: "بوينت تو بوينت سوليوشن. جميع الحقوق محفوظة."
+  };
+  var nodes = document.querySelectorAll("[data-i18n]");
+  var en = { title: document.title };
+  nodes.forEach(function (n) { en[n.getAttribute("data-i18n")] = n.innerHTML; });
+  var btn = document.getElementById("langBtn");
+
+  function setLang(lang) {
+    var d = lang === "ar" ? ar : en;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = d.title;
+    nodes.forEach(function (n) {
+      var k = n.getAttribute("data-i18n");
+      if (d[k] !== undefined) n.innerHTML = d[k];
+    });
+    btn.textContent = lang === "ar" ? "English" : "العربية";
+    try { localStorage.setItem("ptps-lang", lang); } catch (e) {}
+  }
+
+  btn.addEventListener("click", function () {
+    setLang(document.documentElement.lang === "ar" ? "en" : "ar");
+  });
+
+  var start = null;
+  var q = new URLSearchParams(location.search).get("lang");
+  if (q === "ar" || q === "en") start = q;
+  if (!start) { try { start = localStorage.getItem("ptps-lang"); } catch (e) {} }
+  if (!start && (navigator.language || "").toLowerCase().indexOf("ar") === 0) start = "ar";
+  if (start === "ar") setLang("ar");
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // GitHub Pages has no server side, so the form opens the visitor's email app.
+  document.getElementById("contactForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var body = "Name: " + f.name.value + "\nCompany: " + f.company.value +
+               "\nEmail: " + f.email.value + "\n\n" + f.message.value;
+    location.href = "mailto:sales@ptpscorp.com?subject=" +
+      encodeURIComponent("PTPS Saudi Arabia enquiry") + "&body=" + encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
