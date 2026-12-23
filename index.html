@@ -8,18 +8,21 @@
 <meta property="og:title" content="PTPS | Managed IT Support &amp; Cybersecurity for Saudi Arabia">
 <meta property="og:description" content="Flat-rate managed IT, 24/7 monitoring and network security for businesses in the Kingdom.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b2a26'/%3E%3Ccircle cx='18' cy='44' r='6' fill='%23d9b36c'/%3E%3Ccircle cx='46' cy='20' r='6' fill='%23d9b36c'/%3E%3Cpath d='M22 40 42 24' stroke='%23f4efe4' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23006c35'/%3E%3Ccircle cx='18' cy='44' r='6' fill='%23d4af5a'/%3E%3Ccircle cx='46' cy='20' r='6' fill='%23d4af5a'/%3E%3Cpath d='M22 40 42 24' stroke='%23f4efe4' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #0b2a26;
-    --ink-2: #123d37;
-    --sand: #f4efe4;
-    --sand-2: #e9e1d0;
-    --gold: #d9b36c;
-    --gold-deep: #a97f33;
-    --text: #1c2b29;
-    --muted: #5d6c69;
-    --line: rgba(11, 42, 38, .14);
+    --ink: #073b24;
+    --ink-2: #006c35;
+    --sand: #f6f0e2;
+    --sand-2: #ebdfc6;
+    --gold: #d4af5a;
+    --gold-deep: #9c7a2b;
+    --text: #1d2a22;
+    --muted: #5c6a5f;
+    --line: rgba(7, 59, 36, .14);
     --radius: 14px;
     --max: 1120px;
   }
@@ -34,16 +37,17 @@
     -webkit-font-smoothing: antialiased;
   }
   html[lang="ar"] body {
-    font-family: "Segoe UI", Tahoma, "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif;
-    line-height: 1.85;
+    font-family: "Tajawal", "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", Arial, sans-serif;
+    line-height: 1.85; font-size: 17px;
   }
+  h1, h2, .brand > span, .stat b { font-family: "El Messiri", "Tajawal", "Segoe UI", system-ui, sans-serif; }
   a { color: inherit; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
   /* Header */
   header {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(11, 42, 38, .96);
+    background: rgba(7, 59, 36, .96);
     backdrop-filter: blur(8px);
     color: var(--sand);
   }
@@ -54,27 +58,28 @@
   nav { display: flex; align-items: center; gap: 26px; font-size: 15px; }
   nav a { text-decoration: none; opacity: .85; }
   nav a:hover { opacity: 1; color: var(--gold); }
-  .lang {
-    border: 1px solid rgba(244, 239, 228, .35); background: transparent; color: var(--sand);
-    padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer;
+  .lang { display: inline-flex; border: 1px solid rgba(246, 240, 226, .35); border-radius: 999px; padding: 3px; direction: ltr; flex: none; }
+  .lang button {
+    border: 0; background: transparent; color: var(--sand); cursor: pointer;
+    padding: 6px 14px; border-radius: 999px; font-family: inherit; font-size: 14px; line-height: 1.4;
   }
-  .lang:hover { border-color: var(--gold); color: var(--gold); }
+  .lang button[data-lang="ar"] { font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif; font-size: 15px; }
+  .lang button:hover { color: var(--gold); }
+  .lang button[aria-pressed="true"] { background: var(--gold); color: var(--ink); font-weight: 700; }
   @media (max-width: 760px) { nav a { display: none; } }
 
   /* Hero */
   .hero {
     background:
-      radial-gradient(900px 420px at 85% -10%, rgba(217, 179, 108, .22), transparent 60%),
+      radial-gradient(900px 420px at 85% -10%, rgba(212, 175, 90, .25), transparent 60%),
       linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%);
     color: var(--sand);
     position: relative; overflow: hidden;
   }
   .hero::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .09;
-    background-image:
-      linear-gradient(45deg, var(--gold) 1px, transparent 1px),
-      linear-gradient(-45deg, var(--gold) 1px, transparent 1px);
-    background-size: 44px 44px;
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .22;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d4af5a' stroke-width='1.2'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3Cpath d='M0 48h14M82 48h14M48 0v14M48 82v14'/%3E%3Crect x='-7' y='-7' width='14' height='14' transform='rotate(45 0 0)'/%3E%3Crect x='89' y='-7' width='14' height='14' transform='rotate(45 96 0)'/%3E%3Crect x='-7' y='89' width='14' height='14' transform='rotate(45 0 96)'/%3E%3Crect x='89' y='89' width='14' height='14' transform='rotate(45 96 96)'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 96px 96px;
     -webkit-mask-image: linear-gradient(to left, #000, transparent 70%);
             mask-image: linear-gradient(to left, #000, transparent 70%);
   }
@@ -82,7 +87,7 @@
     -webkit-mask-image: linear-gradient(to right, #000, transparent 70%);
             mask-image: linear-gradient(to right, #000, transparent 70%);
   }
-  .hero .wrap { position: relative; z-index: 1; padding-top: 96px; padding-bottom: 104px; }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 96px; padding-bottom: 120px; }
   .eyebrow {
     display: inline-block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
     color: var(--gold); margin-bottom: 18px;
@@ -98,19 +103,26 @@
   }
   .btn:hover { transform: translateY(-1px); }
   .btn-primary { background: var(--gold); color: var(--ink); }
-  .btn-primary:hover { background: #e6c382; }
-  .btn-ghost { border: 1px solid rgba(244, 239, 228, .4); color: var(--sand); }
+  .btn-primary:hover { background: #e2c279; }
+  .btn-ghost { border: 1px solid rgba(246, 240, 226, .4); color: var(--sand); }
   .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
 
   .stats {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
-    margin-top: 64px; background: rgba(244, 239, 228, .16);
-    border: 1px solid rgba(244, 239, 228, .16); border-radius: var(--radius); overflow: hidden;
+    margin-top: 64px; background: rgba(246, 240, 226, .16);
+    border: 1px solid rgba(246, 240, 226, .16); border-radius: var(--radius); overflow: hidden;
   }
-  .stat { background: rgba(11, 42, 38, .65); padding: 22px 24px; }
+  .stat { background: rgba(7, 59, 36, .65); padding: 22px 24px; }
   .stat b { display: block; font-size: 26px; color: var(--gold); line-height: 1.2; }
   .stat span { font-size: 14px; opacity: .8; }
   @media (max-width: 640px) { .stats { grid-template-columns: 1fr; } }
+
+  /* Najdi triangle bands */
+  .najdi { height: 20px; background-repeat: repeat-x; background-position: center bottom; background-size: 28px 20px; }
+  .najdi-sand { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='20' viewBox='0 0 28 20'%3E%3Cpath d='M0 20 L14 0 L28 20z' fill='%23f6f0e2'/%3E%3C/svg%3E"); position: absolute; left: 0; right: 0; bottom: -1px; z-index: 1; }
+  .najdi-green { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='20' viewBox='0 0 28 20'%3E%3Cpath d='M0 20 L14 0 L28 20z' fill='%23073b24'/%3E%3C/svg%3E"); background-color: var(--sand); margin-bottom: -1px; }
+  .rule { width: 64px; height: 12px; margin: 0 0 18px; background-repeat: repeat-x; background-size: 16px 12px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' viewBox='0 0 16 12'%3E%3Cpath d='M0 12 L8 0 L16 12z' fill='%23d4af5a'/%3E%3C/svg%3E"); }
 
   /* Sections */
   section { padding: 88px 0; }
@@ -122,7 +134,7 @@
   @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
   .card {
-    background: #fffdf8; border: 1px solid var(--line); border-radius: var(--radius);
+    background: #fffdf8; border: 1px solid var(--line); border-top: 3px solid var(--ink-2); border-radius: var(--radius);
     padding: 28px 26px; transition: border-color .15s ease, transform .15s ease;
   }
   .card:hover { border-color: var(--gold-deep); transform: translateY(-2px); }
@@ -147,19 +159,19 @@
   /* Contact */
   .contact { background: var(--ink); color: var(--sand); }
   .contact h2 { color: var(--sand); }
-  .contact .sub { color: rgba(244, 239, 228, .75); }
+  .contact .sub { color: rgba(246, 240, 226, .75); }
   .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; }
   @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
   form { display: grid; gap: 14px; }
   label { font-size: 14px; opacity: .8; display: grid; gap: 6px; }
   input, textarea {
-    font: inherit; color: var(--sand); background: rgba(244, 239, 228, .06);
-    border: 1px solid rgba(244, 239, 228, .22); border-radius: 10px; padding: 12px 14px; width: 100%;
+    font: inherit; color: var(--sand); background: rgba(246, 240, 226, .06);
+    border: 1px solid rgba(246, 240, 226, .22); border-radius: 10px; padding: 12px 14px; width: 100%;
   }
   input:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: transparent; }
   textarea { min-height: 120px; resize: vertical; }
   form .btn { border: 0; cursor: pointer; justify-self: start; font-family: inherit; }
-  .details { border-inline-start: 1px solid rgba(244, 239, 228, .18); padding-inline-start: 36px; }
+  .details { border-inline-start: 1px solid rgba(246, 240, 226, .18); padding-inline-start: 36px; }
   @media (max-width: 860px) { .details { border: 0; padding: 0; } }
   .details dl { margin: 0; display: grid; gap: 22px; }
   .details dt { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
@@ -169,7 +181,7 @@
   .details a:hover { color: var(--gold); }
   .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 
-  footer { background: #071d1a; color: rgba(244, 239, 228, .6); font-size: 14px; padding: 26px 0; }
+  footer { background: #042a19; color: rgba(246, 240, 226, .6); font-size: 14px; padding: 26px 0; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   footer a { text-decoration: none; }
   footer a:hover { color: var(--gold); }
@@ -185,7 +197,7 @@
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="PTPS">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#123d37"/><circle cx="18" cy="44" r="6" fill="#d9b36c"/><circle cx="46" cy="20" r="6" fill="#d9b36c"/><path d="M22 40 42 24" stroke="#f4efe4" stroke-width="4" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#006c35"/><circle cx="18" cy="44" r="6" fill="#d4af5a"/><circle cx="46" cy="20" r="6" fill="#d4af5a"/><path d="M22 40 42 24" stroke="#f6f0e2" stroke-width="4" stroke-linecap="round"/></svg>
       <span>PTPS<small data-i18n="brandSub">Point to Point Solution</small></span>
     </a>
     <nav>
@@ -193,7 +205,10 @@
       <a href="#why" data-i18n="navWhy">Why PTPS</a>
       <a href="#industries" data-i18n="navIndustries">Industries</a>
       <a href="#contact" data-i18n="navContact">Contact</a>
-      <button class="lang" id="langBtn" type="button" aria-label="Switch language">العربية</button>
+      <div class="lang" role="group" aria-label="Language / اللغة">
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button>
+      </div>
     </nav>
   </div>
 </header>
@@ -214,10 +229,12 @@
         <div class="stat"><b data-i18n="stat3b">Flat rate</b><span data-i18n="stat3">Predictable monthly pricing</span></div>
       </div>
     </div>
+    <div class="najdi najdi-sand" aria-hidden="true"></div>
   </div>
 
   <section id="services">
     <div class="wrap">
+      <div class="rule" aria-hidden="true"></div>
       <h2 data-i18n="servicesH">Everything your IT needs, from one partner</h2>
       <p class="sub" data-i18n="servicesSub">Six core services that cover day-to-day support, protection and recovery.</p>
       <div class="grid">
@@ -258,7 +275,8 @@
   <section id="why" class="band">
     <div class="wrap why">
       <div>
-        <h2 data-i18n="whyH">A partner that treats your IT like its own</h2>
+        <div class="rule" aria-hidden="true"></div>
+      <h2 data-i18n="whyH">A partner that treats your IT like its own</h2>
         <p class="sub" data-i18n="whySub">PTPS has built its name supporting law firms, financial firms and other organisations where downtime and data loss are not an option. We bring the same discipline to clients in Saudi Arabia.</p>
       </div>
       <ul class="list">
@@ -272,6 +290,7 @@
 
   <section id="industries">
     <div class="wrap">
+      <div class="rule" aria-hidden="true"></div>
       <h2 data-i18n="indH">Industries we serve</h2>
       <p class="sub" data-i18n="indSub">Experience in sectors where confidentiality and uptime matter most.</p>
       <div class="chips">
@@ -283,8 +302,10 @@
     </div>
   </section>
 
+  <div class="najdi najdi-green" aria-hidden="true"></div>
   <section id="contact" class="contact">
     <div class="wrap">
+      <div class="rule" aria-hidden="true"></div>
       <h2 data-i18n="cH">Let's talk about your IT</h2>
       <p class="sub" data-i18n="cSub">Tell us about your business and we will come back to you with a plan.</p>
       <div class="contact-grid">
@@ -352,7 +373,7 @@
   var nodes = document.querySelectorAll("[data-i18n]");
   var en = { title: document.title };
   nodes.forEach(function (n) { en[n.getAttribute("data-i18n")] = n.innerHTML; });
-  var btn = document.getElementById("langBtn");
+  var btns = document.querySelectorAll(".lang button");
 
   function setLang(lang) {
     var d = lang === "ar" ? ar : en;
@@ -363,12 +384,12 @@
       var k = n.getAttribute("data-i18n");
       if (d[k] !== undefined) n.innerHTML = d[k];
     });
-    btn.textContent = lang === "ar" ? "English" : "العربية";
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"); });
     try { localStorage.setItem("ptps-lang", lang); } catch (e) {}
   }
 
-  btn.addEventListener("click", function () {
-    setLang(document.documentElement.lang === "ar" ? "en" : "ar");
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
   });
 
   var start = null;
