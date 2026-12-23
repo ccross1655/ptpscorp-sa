@@ -3,13 +3,13 @@
 One-page site (English + Arabic) hosted on GitHub Pages. SSL is issued free and
 renewed automatically by GitHub once the domain's DNS points here.
 
-Replace `YOUR-DOMAIN` below with the real domain (for example `ptpscorp.sa`).
+Domain: `ptpscorp.sa.com` (DNS hosted at bNamed).
 
 ## 1. Publish on GitHub Pages
 
 1. Create a public repository, e.g. `ccross1655/ptpscorp-sa`, and push these files to `main`.
 2. Repository **Settings > Pages**: Source = *Deploy from a branch*, Branch = `main`, folder `/ (root)`.
-3. In the same screen, enter `YOUR-DOMAIN` under **Custom domain** and save.
+3. In the same screen, enter `ptpscorp.sa.com` under **Custom domain** and save.
    GitHub adds a `CNAME` file to the repository for you.
 
 ## 2. DNS records at bNamed
