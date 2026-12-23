@@ -8,8 +8,9 @@
 <meta property="og:title" content="PTPS | Managed IT Support &amp; Cybersecurity for Saudi Arabia">
 <meta property="og:description" content="Flat-rate managed IT, 24/7 monitoring and network security for businesses in the Kingdom.">
 <meta property="og:type" content="website">
-<link rel="icon" href="https://www.ptpscorp.com/files/2025/01/faviconimg.png">
-<link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23006c35'/%3E%3Ccircle cx='18' cy='44' r='6' fill='%23006c35'/%3E%3Ccircle cx='46' cy='20' r='6' fill='%23d4af5a'/%3E%3Cpath d='M22 40 42 24' stroke='%23f4efe4' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="196x196" href="https://www.ptpscorp.com/files/2025/01/faviconimg.png">
+<link rel="shortcut icon" href="https://www.ptpscorp.com/files/2025/01/faviconimg.png">
+<link rel="apple-touch-icon" href="https://www.ptpscorp.com/files/2025/01/faviconimg.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -75,6 +76,7 @@
   .lang button[aria-pressed="true"] { background: var(--gold); color: #fff; font-weight: 700; }
   @media (max-width: 760px) { nav a { display: none; } }
   .phonebar { background: #000; color: #fff; text-align: center; padding: 9px 16px; font-size: 17px; border-bottom: 3px solid var(--green); }
+  .phonebar .sep { margin: 0 12px; opacity: .4; }
   .phonebar a { color: var(--gold); text-decoration: none; font-weight: 600; }
 
   /* Hero */
@@ -222,13 +224,14 @@
       <a href="#why" data-i18n="navWhy">Why PTPS</a>
       <a href="#industries" data-i18n="navIndustries">Industries</a>
       <a href="#contact" data-i18n="navContact">Contact</a>
+      <a href="https://www.ptpscorp.com/" target="_blank" rel="noopener" data-i18n="navMain">PTPS New York &#8599;</a>
       <div class="lang" role="group" aria-label="Language / اللغة">
         <button type="button" data-lang="en" aria-pressed="true">English</button>
         <button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button>
       </div>
     </nav>
   </div>
-  <div class="phonebar"><span data-i18n="phoneBar">Contact Us:</span> <a class="ltr" href="tel:+12123208952">+1 212-320-8952</a></div>
+  <div class="phonebar"><span data-i18n="phoneBar">Contact Us:</span> <a class="ltr" href="tel:+12123208952">+1 212-320-8952</a><span class="sep">|</span><a class="ltr" href="https://www.ptpscorp.com/" target="_blank" rel="noopener">www.ptpscorp.com</a></div>
 </header>
 
 <main id="top">
@@ -387,6 +390,7 @@
           <dl>
             <div><dt data-i18n="dEmail">Email</dt><dd><a class="ltr" href="mailto:sales@ptpscorp.com">sales@ptpscorp.com</a></dd></div>
             <div><dt data-i18n="dPhone">Phone</dt><dd><a class="ltr" href="tel:+12123208952">+1 212-320-8952</a></dd></div>
+            <div><dt data-i18n="dWeb">Main website</dt><dd><a class="ltr" href="https://www.ptpscorp.com/" target="_blank" rel="noopener">www.ptpscorp.com</a></dd></div>
             <div><dt data-i18n="dHq">Head office</dt><dd data-i18n="dHqV">535 Fifth Avenue, 4th Floor, New York, NY 10017, USA</dd></div>
           </dl>
         </div>
@@ -398,7 +402,7 @@
 <footer>
   <div class="wrap">
     <span>&copy; <span id="yr"></span> <span data-i18n="foot">Point to Point Solution, Inc. All rights reserved.</span></span>
-    <a href="https://ptpscorp.com" class="ltr">ptpscorp.com</a>
+    <a href="https://www.ptpscorp.com/" target="_blank" rel="noopener"><span data-i18n="footMain">Visit our main site:</span> <span class="ltr">www.ptpscorp.com</span></a>
   </div>
 </footer>
 
@@ -407,7 +411,7 @@
   var ar = {
     title: "PTPS | دعم تقنية المعلومات المُدار والأمن السيبراني في المملكة العربية السعودية",
     brandSub: "بوينت تو بوينت سوليوشن",
-    navServices: "الخدمات", navWhy: "لماذا PTPS", navIndustries: "القطاعات", navContact: "تواصل معنا", phoneBar: "اتصل بنا:",
+    navServices: "الخدمات", navWhy: "لماذا PTPS", navIndustries: "القطاعات", navContact: "تواصل معنا", phoneBar: "اتصل بنا:", navMain: "PTPS نيويورك &#8599;", dWeb: "الموقع الرئيسي", footMain: "زوروا موقعنا الرئيسي:",
     eyebrow: "أهلاً وسهلاً بكم",
     h1: "دعم تقني ودود وموثوق وأمن سيبراني لشركات المملكة",
     lede: "نحن PTPS. نحافظ على استمرارية أنظمتكم وأمان بياناتكم وإنتاجية فريقكم، عبر خدمات مُدارة برسوم شهرية ثابتة وفريق حقيقي يجيب عند اتصالكم.",
