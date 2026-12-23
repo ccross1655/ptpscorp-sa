@@ -40,7 +40,7 @@
     font-family: "Tajawal", "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", Arial, sans-serif;
     line-height: 1.85; font-size: 17px;
   }
-  h1, h2, .brand > span, .stat b { font-family: "El Messiri", "Tajawal", "Segoe UI", system-ui, sans-serif; }
+  h1, h2, .brand-fallback > span, .stat b { font-family: "El Messiri", "Tajawal", "Segoe UI", system-ui, sans-serif; }
   a { color: inherit; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
@@ -53,6 +53,9 @@
   }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; letter-spacing: .04em; }
+  .brand .logo { height: 44px; width: auto; display: block; }
+  .brand-fallback { display: flex; align-items: center; gap: 12px; }
+  .brand-fallback[hidden] { display: none; }
   .brand svg { width: 34px; height: 34px; flex: none; }
   .brand small { display: block; font-weight: 400; font-size: 12px; letter-spacing: .02em; opacity: .7; }
   nav { display: flex; align-items: center; gap: 26px; font-size: 15px; }
@@ -199,9 +202,12 @@
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="PTPS">
+    <a class="brand" href="#top" aria-label="PTPS - Point to Point Solution">
+      <img class="logo" src="https://www.ptpscorp.com/files/2025/01/white_logo_min.png" alt="PTPS - Point to Point Solution" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+      <span class="brand-fallback" hidden>
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#006c35"/><circle cx="18" cy="44" r="6" fill="#d4af5a"/><circle cx="46" cy="20" r="6" fill="#d4af5a"/><path d="M22 40 42 24" stroke="#f6f0e2" stroke-width="4" stroke-linecap="round"/></svg>
       <span>PTPS<small data-i18n="brandSub">Point to Point Solution</small></span>
+      </span>
     </a>
     <nav>
       <a href="#services" data-i18n="navServices">Services</a>
