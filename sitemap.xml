@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ptpscorp.sa.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ptpscorp.sa.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ptpscorp.sa.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ptpscorp.sa.com/"/>
+  </url>
+  <url>
+    <loc>https://ptpscorp.sa.com/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ptpscorp.sa.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ptpscorp.sa.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ptpscorp.sa.com/"/>
+  </url>
+  <url>
+    <loc>https://ptpscorp.sa.com/managed-it-services/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ptpscorp.sa.com/managed-it-services/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ptpscorp.sa.com/ar/managed-it-services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ptpscorp.sa.com/managed-it-services/"/>
+  </url>
+  <url>
+    <loc>https://ptpscorp.sa.com/ar/managed-it-services/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ptpscorp.sa.com/managed-it-services/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ptpscorp.sa.com/ar/managed-it-services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ptpscorp.sa.com/managed-it-services/"/>
+  </url>
+  <url>
+    <loc>https://ptpscorp.sa.com/data-backup/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ptpscorp.sa.com/data-backup/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ptpscorp.sa.com/ar/data-backup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ptpscorp.sa.com/data-backup/"/>
+  </url>
+  <url>
+    <loc>https://ptpscorp.sa.com/ar/data-backup/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ptpscorp.sa.com/data-backup/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ptpscorp.sa.com/ar/data-backup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ptpscorp.sa.com/data-backup/"/>
+  </url>
+  <url>
+    <loc>https://ptpscorp.sa.com/it-support-law-finance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ptpscorp.sa.com/it-support-law-finance/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ptpscorp.sa.com/ar/it-support-law-finance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ptpscorp.sa.com/it-support-law-finance/"/>
+  </url>
+  <url>
+    <loc>https://ptpscorp.sa.com/ar/it-support-law-finance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ptpscorp.sa.com/it-support-law-finance/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ptpscorp.sa.com/ar/it-support-law-finance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ptpscorp.sa.com/it-support-law-finance/"/>
+  </url>
+</urlset>

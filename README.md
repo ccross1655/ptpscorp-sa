@@ -1,6 +1,6 @@
 # PTPS Saudi Arabia site
 
-One-page site (English + Arabic) hosted on GitHub Pages. SSL is issued free and
+Homepage plus three topic pages, each in English and Arabic, hosted on GitHub Pages. SSL is issued free and
 renewed automatically by GitHub once the domain's DNS points here.
 
 Domain: `ptpscorp.sa.com` (DNS hosted at bNamed).
@@ -46,18 +46,32 @@ No certificate needs to be bought from bNamed.
 
 ## Editing
 
-Everything is in `index.html`. English text is in the HTML; the Arabic translations are in
-the `ar` object in the script at the bottom. `?lang=ar` opens the page in Arabic.
+There is no build step. Every page is a plain HTML file, and every English page has an Arabic twin:
+
+| English | Arabic |
+|---------|--------|
+| `index.html` | `ar/index.html` |
+| `managed-it-services/index.html` | `ar/managed-it-services/index.html` |
+| `data-backup/index.html` | `ar/data-backup/index.html` |
+| `it-support-law-finance/index.html` | `ar/it-support-law-finance/index.html` |
+
+- Change both languages together. The header and footer are repeated in all eight files, so change them in all eight.
+- Styles are in `assets/site.css` and the script is in `assets/site.js`, shared by every page.
+- To add a page, copy an existing pair, then update the title, description, `canonical`, `hreflang`, `og:` tags and
+  JSON-LD in both files, and add both addresses to `sitemap.xml`.
+- Links and asset paths start with `/`, so preview with a local web server (for example `python3 -m http.server`),
+  not by opening the file directly.
+- Old `?lang=ar` links on the homepage redirect to `/ar/`.
 
 The look follows www.ptpscorp.com (dark teal, cyan gradient buttons, Manrope headings, Inter text,
-Tajawal for Arabic). Colours and fonts are set at the top of the `<style>` block. The logo, icons and
-fonts are in `assets/`, so the page does not depend on files hosted on the main site.
+Tajawal for Arabic). Colours and fonts are set at the top of `assets/site.css`. The logo, icons and
+fonts are in `assets/`, so the site does not depend on files hosted on the main site.
 
 ## Contact form
 
 GitHub Pages cannot send email by itself. To have enquiries emailed directly, create a free
 [Web3Forms](https://web3forms.com) access key for the receiving address and put it in `FORM_KEY` in the
-script in `index.html` (the key is meant to be public). While `FORM_KEY` is empty, or if sending fails,
+`assets/site.js` script (the key is meant to be public). While `FORM_KEY` is empty, or if sending fails,
 the form opens the visitor's email app addressed to `FORM_TO`.
 
 The form uses hCaptcha with the shared site key Web3Forms gives free accounts. hCaptcha must also be
