@@ -48,3 +48,7 @@ No certificate needs to be bought from bNamed.
 
 Everything is in `index.html`. English text is in the HTML; the Arabic translations are in
 the `ar` object in the script at the bottom. `?lang=ar` opens the page in Arabic.
+
+The look follows www.ptpscorp.com (dark teal, cyan gradient buttons, Manrope headings, Inter text,
+Tajawal for Arabic). Colours and fonts are set at the top of the `<style>` block. The logo, icons and
+fonts are in `assets/`, so the page does not depend on files hosted on the main site.
