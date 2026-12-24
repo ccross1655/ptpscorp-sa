@@ -55,7 +55,7 @@ fonts are in `assets/`, so the page does not depend on files hosted on the main 
 
 ## Contact form
 
-GitHub Pages cannot send email, so the form posts to [FormSubmit](https://formsubmit.co), which emails
-each enquiry to the address in `FORM_TO` (in the script in `index.html`). A new address must be confirmed
-once: send the form, then click the link FormSubmit emails to that address. If sending fails, the visitor
-is offered the same message in their own email app.
+GitHub Pages cannot send email by itself. To have enquiries emailed directly, create a free
+[Web3Forms](https://web3forms.com) access key for the receiving address and put it in `FORM_KEY` in the
+script in `index.html` (the key is meant to be public). While `FORM_KEY` is empty, or if sending fails,
+the form opens the visitor's email app addressed to `FORM_TO`.

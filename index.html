@@ -324,7 +324,7 @@
           <label><span data-i18n="fCompany">Company</span><input name="company" autocomplete="organization"></label>
           <label class="full"><span data-i18n="fEmail">Email</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
           <label class="full"><span data-i18n="fMsg">How can we help?</span><textarea name="message" required></textarea></label>
-          <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn" type="submit" data-i18n="fSend">Send message</button>
           <p class="form-msg full" id="formMsg" role="status">
             <span data-msg="sending" data-i18n="mSending" hidden>Sending your message…</span>
@@ -431,41 +431,37 @@
 
   document.getElementById("yr").textContent = new Date().getFullYear();
 
-  // GitHub Pages has no server side, so FormSubmit (formsubmit.co) emails each enquiry to FORM_TO.
-  // If that fails, the visitor is offered the same message in their own email app.
+  // GitHub Pages has no server side. With a Web3Forms access key (web3forms.com, safe to publish) in FORM_KEY,
+  // enquiries are emailed to the address that key belongs to. Without one, or if sending fails, the visitor
+  // sends the message to FORM_TO from their own email app.
+  var FORM_KEY = "";
   var FORM_TO = "partners@ptpscorp.com";
   var form = document.getElementById("contactForm"), sendBtn = form.querySelector("button");
   var msgs = document.querySelectorAll("#formMsg > [data-msg]");
   function showMsg(name) { msgs.forEach(function (m) { m.hidden = m.getAttribute("data-msg") !== name; }); }
 
-  // The first connection to FormSubmit can take over 20 seconds, so open it while the visitor is typing.
-  form.addEventListener("focusin", function () {
-    var l = document.createElement("link");
-    l.rel = "preconnect"; l.href = "https://formsubmit.co"; l.crossOrigin = "anonymous";
-    document.head.appendChild(l);
-  }, { once: true });
-
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (form._honey.value) return;
+    if (form.website.value) return;
     var v = { Name: form.name.value, Company: form.company.value, Email: form.email.value, Message: form.message.value };
     var subject = "PTPS Saudi Arabia enquiry";
-    form.querySelector("#formMsg a").href = "mailto:" + FORM_TO + "?subject=" + encodeURIComponent(subject) + "&body=" +
+    var mail = form.querySelector("#formMsg a").href = "mailto:" + FORM_TO + "?subject=" + encodeURIComponent(subject) + "&body=" +
       encodeURIComponent("Name: " + v.Name + "\nCompany: " + v.Company + "\nEmail: " + v.Email + "\n\n" + v.Message);
-    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 60000);
+    if (!FORM_KEY) { location.href = mail; return; }
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 20000);
     sendBtn.disabled = true;
     showMsg("sending");
-    fetch("https://formsubmit.co/ajax/" + FORM_TO, {
+    fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        Name: v.Name, Company: v.Company, email: v.Email, Message: v.Message,
-        Language: document.documentElement.lang === "ar" ? "Arabic" : "English",
-        _subject: subject, _replyto: v.Email, _template: "table"
+        access_key: FORM_KEY, subject: subject, email: v.Email, replyto: v.Email,
+        Name: v.Name, Company: v.Company, Message: v.Message,
+        Language: document.documentElement.lang === "ar" ? "Arabic" : "English"
       }),
       signal: stop.signal
     }).then(function (r) { return r.json().then(function (d) {
-      if (!r.ok || String(d.success) !== "true") throw new Error(d.message || r.status);
+      if (!r.ok || !d.success) throw new Error(r.status);
     }); }).then(function () { form.reset(); showMsg("ok"); }, function () { showMsg("fail"); })
       .then(function () { clearTimeout(timer); sendBtn.disabled = false; });
   });
