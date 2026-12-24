@@ -59,3 +59,6 @@ GitHub Pages cannot send email by itself. To have enquiries emailed directly, cr
 [Web3Forms](https://web3forms.com) access key for the receiving address and put it in `FORM_KEY` in the
 script in `index.html` (the key is meant to be public). While `FORM_KEY` is empty, or if sending fails,
 the form opens the visitor's email app addressed to `FORM_TO`.
+
+The form uses hCaptcha with the shared site key Web3Forms gives free accounts. hCaptcha must also be
+switched on for the form in the Web3Forms dashboard, otherwise messages without a captcha are accepted.
