@@ -168,7 +168,7 @@
   /* Contact */
   form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 30px; }
   form .full { grid-column: 1 / -1; }
-  label { display: grid; gap: 7px; font-size: 15.5px; }
+  label { display: grid; align-content: end; gap: 7px; font-size: 15.5px; }
   input, textarea { width: 100%; padding: 12px 14px; color: #fff; background: rgba(0, 0, 0, .35); border: 1px solid rgba(144, 237, 249, .45); border-radius: var(--radius); font: inherit; font-size: 17px; }
   input:focus, textarea:focus { outline: 2px solid var(--cyan); outline-offset: 0; border-color: transparent; }
   textarea { min-height: 130px; resize: vertical; }
@@ -324,7 +324,7 @@
           <label><span data-i18n="fName">Name</span><input name="name" required autocomplete="name"></label>
           <label><span data-i18n="fCompany">Company</span><input name="company" autocomplete="organization"></label>
           <label><span data-i18n="fEmail">Email</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
-          <label><span data-i18n="fPhone">Phone number (optional)</span><input name="phone" type="tel" autocomplete="tel" dir="ltr"></label>
+          <label><span data-i18n="fPhone">Phone (optional)</span><input name="phone" type="tel" autocomplete="tel" dir="ltr"></label>
           <label class="full"><span data-i18n="fMsg">How can we help?</span><textarea name="message" required></textarea></label>
           <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="captcha full" id="captcha"></div>
