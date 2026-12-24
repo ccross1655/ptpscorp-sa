@@ -438,6 +438,13 @@
   var msgs = document.querySelectorAll("#formMsg > [data-msg]");
   function showMsg(name) { msgs.forEach(function (m) { m.hidden = m.getAttribute("data-msg") !== name; }); }
 
+  // The first connection to FormSubmit can take over 20 seconds, so open it while the visitor is typing.
+  form.addEventListener("focusin", function () {
+    var l = document.createElement("link");
+    l.rel = "preconnect"; l.href = "https://formsubmit.co"; l.crossOrigin = "anonymous";
+    document.head.appendChild(l);
+  }, { once: true });
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (form._honey.value) return;
@@ -445,7 +452,7 @@
     var subject = "PTPS Saudi Arabia enquiry";
     form.querySelector("#formMsg a").href = "mailto:" + FORM_TO + "?subject=" + encodeURIComponent(subject) + "&body=" +
       encodeURIComponent("Name: " + v.Name + "\nCompany: " + v.Company + "\nEmail: " + v.Email + "\n\n" + v.Message);
-    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 20000);
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 60000);
     sendBtn.disabled = true;
     showMsg("sending");
     fetch("https://formsubmit.co/ajax/" + FORM_TO, {
