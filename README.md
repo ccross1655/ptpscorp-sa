@@ -52,3 +52,10 @@ the `ar` object in the script at the bottom. `?lang=ar` opens the page in Arabic
 The look follows www.ptpscorp.com (dark teal, cyan gradient buttons, Manrope headings, Inter text,
 Tajawal for Arabic). Colours and fonts are set at the top of the `<style>` block. The logo, icons and
 fonts are in `assets/`, so the page does not depend on files hosted on the main site.
+
+## Contact form
+
+GitHub Pages cannot send email, so the form posts to [FormSubmit](https://formsubmit.co), which emails
+each enquiry to the address in `FORM_TO` (in the script in `index.html`). A new address must be confirmed
+once: send the form, then click the link FormSubmit emails to that address. If sending fails, the visitor
+is offered the same message in their own email app.

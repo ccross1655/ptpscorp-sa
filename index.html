@@ -173,6 +173,11 @@
   input:focus, textarea:focus { outline: 2px solid var(--cyan); outline-offset: 0; border-color: transparent; }
   textarea { min-height: 130px; resize: vertical; }
   form .btn { justify-self: start; }
+  form .btn:disabled { opacity: .6; cursor: default; }
+  form { position: relative; }
+  form .trap { position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; padding: 0; border: 0; clip-path: inset(50%); }
+  .form-msg:not(:has(> span:not([hidden]))) { display: none; }
+  .form-msg a { color: var(--cyan); text-decoration: underline; }
   .details { margin: 34px 0 0; display: grid; gap: 22px; }
   .details > div { display: flex; gap: 18px; align-items: center; }
   .details dt { color: var(--cyan-soft); font-size: 15.5px; line-height: 1.5; }
@@ -319,7 +324,13 @@
           <label><span data-i18n="fCompany">Company</span><input name="company" autocomplete="organization"></label>
           <label class="full"><span data-i18n="fEmail">Email</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
           <label class="full"><span data-i18n="fMsg">How can we help?</span><textarea name="message" required></textarea></label>
+          <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn" type="submit" data-i18n="fSend">Send message</button>
+          <p class="form-msg full" id="formMsg" role="status">
+            <span data-msg="sending" data-i18n="mSending" hidden>Sending your message…</span>
+            <span data-msg="ok" data-i18n="mOk" hidden>Thank you. Your message has been sent and we will reply soon.</span>
+            <span data-msg="fail" hidden><span data-i18n="mFail">Your message could not be sent.</span> <a href="#" data-i18n="mMail">Send it from your email app instead</a></span>
+          </p>
         </form>
       </div>
     </div>
@@ -376,6 +387,8 @@
     i1: "الخدمات المالية", i2: "المحاسبة", i3: "مكاتب المحاماة", i4: "المنظمات غير الربحية",
     cH: "لنتحدث عن تقنية المعلومات لديكم", cSub: "أخبرونا عن أعمالكم وسنعود إليكم بخطة مناسبة.",
     fName: "الاسم", fCompany: "الشركة", fEmail: "البريد الإلكتروني", fMsg: "كيف يمكننا مساعدتكم؟", fSend: "إرسال الرسالة",
+    mSending: "جارٍ إرسال رسالتكم…", mOk: "شكرًا لكم. تم إرسال رسالتكم وسنرد عليكم قريبًا.",
+    mFail: "تعذّر إرسال رسالتكم.", mMail: "أرسلوها من تطبيق البريد الإلكتروني لديكم",
     dEmail: "البريد الإلكتروني", dPhone: "الهاتف", dHq: "المقر الرئيسي",
     dHqV: "535 الجادة الخامسة، الطابق الرابع، نيويورك، NY 10017، الولايات المتحدة",
     foot: "بوينت تو بوينت سوليوشن. جميع الحقوق محفوظة."
@@ -418,14 +431,36 @@
 
   document.getElementById("yr").textContent = new Date().getFullYear();
 
-  // GitHub Pages has no server side, so the form opens the visitor's email app.
-  document.getElementById("contactForm").addEventListener("submit", function (e) {
+  // GitHub Pages has no server side, so FormSubmit (formsubmit.co) emails each enquiry to FORM_TO.
+  // If that fails, the visitor is offered the same message in their own email app.
+  var FORM_TO = "partners@ptpscorp.com";
+  var form = document.getElementById("contactForm"), sendBtn = form.querySelector("button");
+  var msgs = document.querySelectorAll("#formMsg > [data-msg]");
+  function showMsg(name) { msgs.forEach(function (m) { m.hidden = m.getAttribute("data-msg") !== name; }); }
+
+  form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var f = e.target;
-    var body = "Name: " + f.name.value + "\nCompany: " + f.company.value +
-               "\nEmail: " + f.email.value + "\n\n" + f.message.value;
-    location.href = "mailto:sales@ptpscorp.com?subject=" +
-      encodeURIComponent("PTPS Saudi Arabia enquiry") + "&body=" + encodeURIComponent(body);
+    if (form._honey.value) return;
+    var v = { Name: form.name.value, Company: form.company.value, Email: form.email.value, Message: form.message.value };
+    var subject = "PTPS Saudi Arabia enquiry";
+    form.querySelector("#formMsg a").href = "mailto:" + FORM_TO + "?subject=" + encodeURIComponent(subject) + "&body=" +
+      encodeURIComponent("Name: " + v.Name + "\nCompany: " + v.Company + "\nEmail: " + v.Email + "\n\n" + v.Message);
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 20000);
+    sendBtn.disabled = true;
+    showMsg("sending");
+    fetch("https://formsubmit.co/ajax/" + FORM_TO, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        Name: v.Name, Company: v.Company, email: v.Email, Message: v.Message,
+        Language: document.documentElement.lang === "ar" ? "Arabic" : "English",
+        _subject: subject, _replyto: v.Email, _template: "table"
+      }),
+      signal: stop.signal
+    }).then(function (r) { return r.json().then(function (d) {
+      if (!r.ok || String(d.success) !== "true") throw new Error(d.message || r.status);
+    }); }).then(function () { form.reset(); showMsg("ok"); }, function () { showMsg("fail"); })
+      .then(function () { clearTimeout(timer); sendBtn.disabled = false; });
   });
 })();
 </script>
